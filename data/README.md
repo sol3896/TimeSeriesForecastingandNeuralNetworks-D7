@@ -5,7 +5,9 @@
 | `target_MSFT.csv` | Daily Open, High, Low, Close and Volume of the stock our group forecasts (Microsoft). Prices are adjusted for splits and dividends. |
 | `target_GOOGL.csv`, `target_NVDA.csv` | The original teaching snapshots for Alphabet and NVIDIA, left in the folder for reference. |
 | `predictors.csv` | The daily closing level of the seven predictor markets: S&P 500 (`SP500`), a technology sector fund (`TECH`), the VIX (`VIX`), the 10-year US Treasury yield (`US10Y`), the US dollar index (`USD`), Brent crude oil (`BRENT`) and gold (`GOLD`). |
-| `forecast_basic.csv`, `forecast_backtest.csv` | Created when you run Notebook 7. These are the files you import into Power BI. |
+| `forecast_basic.csv` | Notebook 7's 63-business-day MSFT forecast and pointwise 10th–90th percentile bounds. |
+| `forecast_intermediate.csv`, `forecast_advanced.csv` | Future closes by method. The Advanced export includes the direct neural forecasts. |
+| `forecast_backtest.csv`, `forecast_skill.csv` | Historical next-day predictions by method and summary metrics at all four horizons. |
 | `Download Data - STOCK_KE_XNAI_SCOM.csv` | A small example of a price file downloaded by hand (Safaricom, from MarketWatch). It shows what such a file looks like before it is cleaned. |
 
 ## Where the data comes from

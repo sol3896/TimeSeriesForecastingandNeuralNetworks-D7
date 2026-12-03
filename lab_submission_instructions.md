@@ -45,8 +45,8 @@
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
 | **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Name:**                                                                                          | Emmanuel Ogaro |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I worked on Notebook 7, evaluated the MSFT forecasts at 1, 5, 21, and 63 trading sessions, prepared the forecast CSVs and Power BI report, and put together the video demonstration. I learned to check how often a forecast interval actually contains the closing price. Our 63-session interval was wider than our next-day interval, yet its observed coverage was lower. |
 
 ## Scenario
 
@@ -160,6 +160,12 @@ Everything in Intermediate, and:
    - If you have access to an NVIDIA GPU, explain what is needed to use it for training (see the note in Notebook 6), and document the effect on training time and on the results.
 
 ---
+
+## MSFT forecast verdict
+
+The no-change forecast had the lowest closing-price RMSE at all four horizons in Notebook 7. For the next trading session, its RMSE was $5.78 versus $5.89 for gradient boosting. The Diebold–Mariano test found that boosting had higher squared return loss than the benchmark at that horizon (p = 0.023). At 63 sessions the direct ARX model had a positive return R², but its Diebold–Mariano result gave little evidence of a sustained improvement (p = 0.537). I would use the last observed close of $544.13 as the benchmark for assessing the projected paths.
+
+From the 9 November 2026 data cutoff, the gradient boosting estimate for business day 63 was $560.14, with a pointwise range of $469.75 to $614.69. The nominal 80% range covered about 77% of next-day closes and 53% at the 63-session horizon. The quarter-ahead range gives a sense of the size of plausible price moves, and its historical coverage calls for caution when using it to judge the chance of a specific closing price. The estimates describe this fixed snapshot and its forecast period.
 
 ## General Instructions
 
