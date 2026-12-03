@@ -12,9 +12,9 @@
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 170186      |
+| **Name:**                                                                                          | Hassan Kulubya |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | Notebooks 1 and 2 for the group stock, Microsoft (MSFT). I chose and justified MSFT (a long, clean Yahoo Finance history that is not NVDA, and a natural fit with the S&P 500 and XLK predictors), set `TARGET_TICKER` in `tslab/config.py`, and downloaded the snapshot with `python download_data.py --target MSFT` on 3 December 2026 (Africa/Nairobi). The quality report showed 2,981 trading days from 2015-01-02 to 2026-11-09, with no duplicate dates, missing values, non-positive prices, zero-volume days, or high-below-low records; the longest gap was 4 days, and six days moved by more than 10 percent (none of these were deleted). I ran the notebooks end to end, saved the last-90-day candlestick chart, and recorded the ADF and KPSS results. I learned that MSFT closing prices are non-stationary (ADF p-value 0.9685, KPSS p-value 0.01 or smaller) while the log returns are stationary (ADF p-value 0.0000, KPSS p-value 0.10 or larger), which is why the later notebooks should forecast the next-day log return and convert it back to a price rather than forecasting the price level directly. |
 
 **Member 2**
 
