@@ -184,7 +184,7 @@ For all three tiers, submit the link to a short video (not more than 4 minutes) 
 
 | **Key**                | **Value** |
 |:-----------------------|:----------|
-| **Link to the video:** |           |
+| **Link to the video:** | [D7 demo video](https://drive.google.com/file/d/1rheODp1S7qk8JBJdqwbKl-cF-2ijC3UE/view?usp=drive_link) |
 
 ---
 
