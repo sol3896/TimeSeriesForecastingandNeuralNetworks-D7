@@ -4,7 +4,7 @@
 
 ## Student Details
 
-**Name of the team on GitHub Classroom:**
+**Name of the team on GitHub Classroom:** d7
 
 **Team Member Contributions:**
 
@@ -12,41 +12,41 @@
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 170186      |
+| **Name:**                                                                                          | Hassan Kulubya |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | Notebooks 1 and 2 for the group stock, Microsoft (MSFT). I chose and justified MSFT (a long, clean Yahoo Finance history that is not NVDA, and a natural fit with the S&P 500 and XLK predictors), set `TARGET_TICKER` in `tslab/config.py`, and downloaded the snapshot with `python download_data.py --target MSFT` on 3 December 2026 (Africa/Nairobi). The quality report showed 2,981 trading days from 2015-01-02 to 2026-11-09, with no duplicate dates, missing values, non-positive prices, zero-volume days, or high-below-low records; the longest gap was 4 days, and six days moved by more than 10 percent (none of these were deleted). I ran the notebooks end to end, saved the last-90-day candlestick chart, and recorded the ADF and KPSS results. I learned that MSFT closing prices are non-stationary (ADF p-value 0.9685, KPSS p-value 0.01 or smaller) while the log returns are stationary (ADF p-value 0.0000, KPSS p-value 0.10 or larger), which is why the later notebooks should forecast the next-day log return and convert it back to a price rather than forecasting the price level directly. |
 
 **Member 2**
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 166910 |
+| **Name:**                                                                                          | Sol Ikamar |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | Notebook 3 (classical forecasting baselines) for MSFT. I set up the group's GitHub fork and branches, and built and evaluated the naive, drift, 20-day moving average, simple exponential smoothing, ARIMA (order chosen by AIC on the first training block only), ARMA and ARMAX (seven predictors, shifted by one day) forecasts with walk-forward validation over 1,781 test days, comparing each one with the naive forecast using the Diebold-Mariano test. I also answered the seven exercises, including the look-ahead experiment and a SARIMA model with a weekly pattern. I learned that a forecast can look perfect on a price chart and still be no better than "tomorrow equals today": for MSFT the naive forecast had the lowest RMSE (USD 5.78), no classical model was significantly better, and the 20-day moving average was significantly worse. Removing the one-day shift on the predictors raised the out-of-sample R² from 0.011 to 0.607, which taught me how look-ahead bias can make a useless model look excellent. I also learned that the 63-day forecast is honest only with its interval, which for MSFT runs from about USD 426 to USD 691. |
 
 **Member 3**
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 158393 |
+| **Name:**                                                                                          | Dilcon Kihoro |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | Notebook 4 (forecasting with many predictors). I built the feature set of returns, volatility, technical indicators, volume, calendar and other-market predictors, and ran the look-ahead (truncation) test on every feature; it also caught the deliberately centred rolling window. I tuned Ridge regression and gradient boosting only on labels resolved before the first test date, evaluated both with walk-forward validation and the Diebold-Mariano test against the naive forecast, ran the feature-group ablation, estimated a 10% to 90% prediction range with quantile gradient boosting and measured its coverage, and ran the long/short back-test at 0, 5 and 10 basis points against buy and hold. I learned that adding many predictors does not by itself beat the naive forecast, that a small R² difference in an ablation is not a finding, that the coverage of an interval has to be checked against its nominal level to see whether a model is overconfident, and that transaction costs quickly erase a weak directional edge. |
 
 **Member 4**
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 168873 |
+| **Name:**                                                                                          | Shantelle Nkatha |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | Notebooks 5 and 6 (neural networks) for MSFT. In Notebook 5 I completed the exercises on hidden units, learning rates, sample size, L2 regularisation and the LSTM forget gate. In Notebook 6 I trained MLP, LSTM, GRU, 1D CNN and Transformer networks on 20-day windows of 20 features, with the scaler fitted on the training block only, the last 15% of each training block used for early stopping, and seeds 42, 43 and 44 averaged into an ensemble. I tuned a GRU over the window length (10 or 20 days), the number of units (8 or 32) and the dropout rate (0.1 or 0.4) on the first validation block only, reported the zero-forecast baseline loss next to the validation loss, measured the spread across seeds, checked for a GPU, and ran the tuned GRU through the back-test with costs. I learned that a network trained on raw prices looks good on a chart but failed badly (RMSE USD 53.55 against USD 7.63 for the naive forecast on the same test period), and that on returns the best network, the CNN (USD 5.80), still did not beat the naive forecast (USD 5.78), while the Transformer was significantly worse (p = 0.0024). I also learned that the differences between seeds can be as large as the differences between architectures, so a single run proves nothing. |
 
 **Member 5**
 
 | **Details**                                                                                        | **Comment** |
 |:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:**                                                                                    |             |
-| **Name:**                                                                                          |             |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** |             |
+| **Student ID:**                                                                                    | 151109 |
+| **Name:**                                                                                          | Emmanuel Ogaro |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I worked on Notebook 7, evaluated the MSFT forecasts at 1, 5, 21, and 63 trading sessions, prepared the forecast CSVs and Power BI report, and put together the video demonstration. I learned to check how often a forecast interval actually contains the closing price. Our 63-session interval was wider than our next-day interval, yet its observed coverage was lower. |
 
 ## Scenario
 
@@ -161,6 +161,12 @@ Everything in Intermediate, and:
 
 ---
 
+## MSFT forecast verdict
+
+The no-change forecast had the lowest closing-price RMSE at all four horizons in Notebook 7. For the next trading session, its RMSE was USD 5.78 versus USD 5.89 for gradient boosting. The Diebold–Mariano test found that boosting had higher squared return loss than the benchmark at that horizon (p = 0.023). At 63 sessions the direct ARX model had a positive return R², but its Diebold–Mariano result gave little evidence of a sustained improvement (p = 0.537). I would use the last observed close of USD 544.13 as the benchmark for assessing the projected paths.
+
+From the 9 November 2026 data cutoff, the gradient boosting estimate for business day 63 was USD 560.14, with a pointwise range of USD 469.75 to USD 614.69. The nominal 80% range covered about 77% of next-day closes and 53% at the 63-session horizon. The quarter-ahead range gives a sense of the size of plausible price moves, and its historical coverage calls for caution when using it to judge the chance of a specific closing price. The estimates describe this fixed snapshot and its forecast period.
+
 ## General Instructions
 
 - Every CSV file must contain a date column for the forecast period.
@@ -178,7 +184,7 @@ For all three tiers, submit the link to a short video (not more than 4 minutes) 
 
 | **Key**                | **Value** |
 |:-----------------------|:----------|
-| **Link to the video:** |           |
+| **Link to the video:** | [D7 demo video](https://drive.google.com/file/d/1rheODp1S7qk8JBJdqwbKl-cF-2ijC3UE/view?usp=drive_link) |
 
 ---
 

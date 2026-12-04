@@ -1,0 +1,59 @@
+table Skill
+	lineageTag: 844ea195-b32a-53f8-a441-a5948b9bf1bc
+
+	column 'Horizon'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Horizon
+		formatString: 0
+
+	column 'Method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Method
+
+	column 'RMSE USD'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RMSE USD
+		formatString: #,0.00
+
+	column 'MAE USD'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: MAE USD
+		formatString: #,0.00
+
+	column 'Return R2'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Return R2
+		formatString: 0.000
+
+	column 'Direction'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Direction
+		formatString: 0.0%
+
+	column 'DM p-value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: DM p-value
+		formatString: 0.0000
+
+	column 'Coverage'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Coverage
+		formatString: 0.0%
+
+	partition Skill = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("bZNNixRRDEX/yuD6+UhuPm6yFAR3LlwJTS/UGaRBZkBHf7+818NYQm+KoqgcknOT00nHm49fLn8e3oyYJOHaNWx2JQKMIVPG4+8fP/49zmMVvb/8fPj2fPfu0+dVWdFJJodPYXgoMN7KFGWJpw+ZIY10zyETYHmnH2ifLvffdwsdQkX78KluoR69QWGZlqs6JKoj1quIO5h6AH34+eX+8vD4fPf16enX8+Xx++6utcvZq7vOQrttqGmFZV+hZi61oABhsSYnEd2Z53GKV02KGd0a5T5qNiW7y297iv89KWYmJLEKo7Po2GMApK42ouAOGzKrhbTGAfUiSW0KurKpo6chLbJzD1Qm2c5Fgur6a+Mb3ewD6YYlxawkSyNHT0hot11D9MAKYlG1XZ172vSyFbNMQt0l7TxO+LdOiGmQFIQOrZmRwRC9LWrVHU0hZjhMI7CKKaohurwIkpU7/ui1o/trNAxhR9yLLXASQdXkgMxuBpt7MJiy45q/qtCw112iVKqOrBu+kBPqtPAc2jNd1FjXGLygjB2o0zWxhLmFSNfqNhWESJzHKe1VmPssqJW6DbNZJZqOvC0s7X9hHpPVntWxiskiNXZQLeWC1U0moj22MKOl6evpLN6LMa9ZDa2lwzidVkv6NiaV1L1fNBHuGFDRXD8cULfOUCaSLdIcVks+unNft0plNNaypq1z2kGEqqJza0SYhOv5/Bc=", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"Horizon", "Method", "RMSE USD", "MAE USD", "Return R2", "Direction", "DM p-value", "Coverage"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"Horizon", Int64.Type}, {"Method", type text}, {"RMSE USD", type number}, {"MAE USD", type number}, {"Return R2", type number}, {"Direction", type number}, {"DM p-value", type number}, {"Coverage", type number}}, "en-US")
+				in
+				    Typed
