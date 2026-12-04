@@ -1,0 +1,90 @@
+table Forecasts
+	lineageTag: faacf81d-db74-5a0d-9172-40af449d36fb
+
+	column 'Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Naive'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Naive
+		formatString: #,0.00
+
+	column 'Direct ARX'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Direct ARX
+		formatString: #,0.00
+
+	column 'Ridge'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Ridge
+		formatString: #,0.00
+
+	column 'Gradient boosting'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Gradient boosting
+		formatString: #,0.00
+
+	column 'MLP'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: MLP
+		formatString: #,0.00
+
+	column 'LSTM'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: LSTM
+		formatString: #,0.00
+
+	column 'GRU'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: GRU
+		formatString: #,0.00
+
+	column 'CNN'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CNN
+		formatString: #,0.00
+
+	column 'Transformer'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Transformer
+		formatString: #,0.00
+
+	column 'Tuned GRU'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Tuned GRU
+		formatString: #,0.00
+
+	column 'Lower bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Lower bound
+		formatString: #,0.00
+
+	column 'Upper bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Upper bound
+		formatString: #,0.00
+
+	partition Forecasts = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"Date", "Naive", "Direct ARX", "Ridge", "Gradient boosting", "MLP", "LSTM", "GRU", "CNN", "Transformer", "Tuned GRU", "Lower bound", "Upper bound"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"Date", type date}, {"Naive", type number}, {"Direct ARX", type number}, {"Ridge", type number}, {"Gradient boosting", type number}, {"MLP", type number}, {"LSTM", type number}, {"GRU", type number}, {"CNN", type number}, {"Transformer", type number}, {"Tuned GRU", type number}, {"Lower bound", type number}, {"Upper bound", type number}}, "en-US")
+				in
+				    Typed
